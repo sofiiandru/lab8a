@@ -23,7 +23,6 @@ namespace lab5a.Models.RBAC
                 RoleType.Manager => new List<Role> { Role.Manager },
                 _ => new List<Role>()
             };
-            Id = id;
         }
     }
 }

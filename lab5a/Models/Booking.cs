@@ -1,4 +1,5 @@
-﻿using System;
+﻿using lab5a.Models.ServicePackages;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -24,6 +25,8 @@ namespace lab5a.Models
         public int Nights => EndDate.DayNumber - StartDate.DayNumber;
         public DateTime StartDateTime { get; }
         public DateTime EndDateTime { get; }
+        public List<ServicePackage> Services { get; internal set; } = new List<ServicePackage>();
+        public Billing.Billing Billing { get; set; }
         public Booking(Room room, DateOnly startDate, DateOnly endDate)
         {
             Asset = room;
