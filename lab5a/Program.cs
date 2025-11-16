@@ -17,15 +17,11 @@ namespace lab5a
         static void Main()
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-
-            // Створюємо дві фабрики: стандартну та бізнес
             IBookingConfigurationFactory standardFactory = new StandardBookingFactory();
             IBookingConfigurationFactory businessFactory = new BusinessBookingFactory();
 
-            // Функція-конфігуратор, яка працює з будь-якою фабрикою
             void ConfigureBooking(IBookingConfigurationFactory factory, string type)
             {
-                // Використовуємо BookingBuilder
                 var bookingBuilder = new BookingBuilder()
                     .SetRoom(factory.CreateRoom(1, 2, 500))
                     .SetClient(new GuestInfo("Іван", "123456789", 30, "M"))
@@ -35,15 +31,11 @@ namespace lab5a
                 var booking = bookingBuilder.Build();
                 booking.Billing = factory.CreateBilling();
 
-                // Вивід результату
                 Console.WriteLine($"{type} бронювання успішно створено!");
                 Console.WriteLine($"Кімната: {booking.Asset.GetType().Name}");
                 Console.WriteLine($"Послуги: {booking.Services[0].Name} ({booking.Services[0].Price} грн)");
                 Console.WriteLine($"Білінг: {booking.Billing.GetType().Name}");
-                Console.WriteLine("-----------------------------");
             }
-
-            // Демонструємо стандартне та бізнес бронювання
             ConfigureBooking(standardFactory, "Стандартне");
             ConfigureBooking(businessFactory, "Бізнес");
 
